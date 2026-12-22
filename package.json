@@ -1,0 +1,26 @@
+{
+  "name": "simbrief-mcp",
+  "version": "0.1.0",
+  "description": "On-demand SimBrief flight plan reader for MCP clients (simulation only)",
+  "license": "MIT",
+  "repository": "github:kemintas-com/simbrief-mcp",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "simbrief-mcp": "dist/stdio.js" },
+  "exports": { ".": "./dist/core.js" },
+  "files": ["dist/*.js", "dist/*.d.ts"],
+  "scripts": {
+    "build": "tsc",
+    "check": "npm run build && node --test test/*.test.mjs",
+    "test": "npm run check",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.3"
+  }
+}
