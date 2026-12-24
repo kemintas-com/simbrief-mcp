@@ -68,9 +68,7 @@ The only tool, `simbrief_get_flight_plan`, accepts these example arguments.
 | `weather` | METAR and TAF / 空港実況・予報 |
 | `notams` | Notices / 航空情報 |
 | `alternates` | Alternate airports and routes / 代替空港・経路 |
-| `pdf` | SimBrief link only / SimBrief のリンクのみ |
-
-### English
+| `pdf` | SimBrief link only / SimBriefのリンクのみ |
 
 The JSON text always includes a summary, generation time (UTC when known) and units
 on success. `missing` lists sections absent from the plan. For another page, request
@@ -78,8 +76,6 @@ it explicitly with the same ordered sections and pass `next_cursor` as `cursor`.
 Each call reads the latest plan again. Restart without a cursor if you see
 `plan_or_selection_changed`. For `ofp_unavailable`, check the identifier and generate
 a new plan. For `rate_limited`, wait before making a new request.
-
-### 日本語
 
 成功時は概要、生成日時（取得できればUTC）、単位をJSONテキストで返します。
 計画にない項目は`missing`に入ります。続きが必要なときだけ、同じ順序の`sections`と
