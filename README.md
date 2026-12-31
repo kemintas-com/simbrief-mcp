@@ -24,12 +24,17 @@ Node.js 22以降とnpmを使用します。SimBriefで飛行計画を作成し�
   "mcpServers": {
     "simbrief": {
       "command": "npx",
-      "args": ["--yes", "https://github.com/kemintas-com/simbrief-mcp/releases/download/v0.1.0/simbrief-mcp-0.1.0.tgz"],
+      "args": [
+        "--yes",
+        "https://github.com/kemintas-com/simbrief-mcp/releases/download/v0.1.1/simbrief-mcp-0.1.1.tgz"
+      ],
       "env": { "SIMBRIEF_ALIAS": "YOUR_ALIAS" }
     }
   }
 }
 ```
+
+### Pilot ID instead of Alias / Aliasの代わりにPilot IDを使う場合
 
 If you cannot use an Alias, replace the entire `env` object with the alternative below.
 Use exactly one setting. The Pilot ID is a string of 1–7 digits. Find it in SimBrief
@@ -50,13 +55,19 @@ The only tool, `simbrief_get_flight_plan`, accepts these example arguments.
 「最新のSimBriefの飛行計画を要約して」「SID・STARと降下開始地点を教えて」と依頼できます。
 ツールは`simbrief_get_flight_plan`の1つです。引数の例を示します。
 
+### Summary / 概要のみ
+
 ```json
 {}
 ```
 
+### Route and navlog / 経路と航法ログ
+
 ```json
 { "sections": ["route", "navlog"] }
 ```
+
+### Available sections / 取得できる項目
 
 | Section | Contents / 内容 |
 | --- | --- |
@@ -70,18 +81,23 @@ The only tool, `simbrief_get_flight_plan`, accepts these example arguments.
 | `alternates` | Alternate airports and routes / 代替空港・経路 |
 | `pdf` | SimBrief link only / SimBriefのリンクのみ |
 
+### Results and pagination / 結果と続きの取得
+
 The JSON text always includes a summary, generation time (UTC when known) and units
 on success. `missing` lists sections absent from the plan. For another page, request
 it explicitly with the same ordered sections and pass `next_cursor` as `cursor`.
 Each call reads the latest plan again. Restart without a cursor if you see
-`plan_or_selection_changed`. For `ofp_unavailable`, check the identifier and generate
-a new plan. For `rate_limited`, wait before making a new request.
+`plan_or_selection_changed`.
 
 成功時は概要、生成日時（取得できればUTC）、単位をJSONテキストで返します。
 計画にない項目は`missing`に入ります。続きが必要なときだけ、同じ順序の`sections`と
 前回の`next_cursor`を`cursor`に指定します。毎回最新の計画を読み直すため、
 `plan_or_selection_changed`が出たらカーソルなしで再開します。
-`ofp_unavailable`は設定と計画の有無を確認し、`rate_limited`は時間を置いてください。
+
+| Error / エラー | Next step / 対処 |
+| --- | --- |
+| `ofp_unavailable` | Check the identifier and generate a new plan. / 識別子と計画の有無を確認し、計画を作成し直します。 |
+| `rate_limited` | Wait before requesting again. / 時間を置いてから再度依頼します。 |
 
 ## Privacy and terms / プライバシーと利用条件
 
